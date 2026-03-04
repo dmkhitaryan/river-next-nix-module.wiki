@@ -1,0 +1,23 @@
+This page lists all the options that can be set in `programs.river-next` module:
+### General
+* `enable`: speaks for itself, enable/disable the module.
+* `package`: which `river-next` package to use. By default will use the one from this repository, but it can replaced with own, or even nulled. The latter could be useful for configuring the compositor via Home-manager. I don't use HM, but it might be useful for others.
+  * Note: by default, this module assumes that River package supports enabling/disabling Xwayland and manpages. Otherwise, relevant module options will have no effect!
+* `xwayland.enable`: enable/disable xwayland support in `river-next`. This both builds River with support for it, as well as enables Xwayland itself.
+* `manpages.enable`: builds River with(out) its man page.
+* `windowManagers`: install one or more window managers supported by `river-next`. For example, [ "rill", "rhine", "machi" ].
+* `extraPackages`: list of packages to install system-wide. By default, this option includes `fuzzel` and `foot`, as those are used by default in most window managers' configs.
+  * Example usage: with pkgs; [ rofi alacritty swaylock ].
+
+### kanshi
+Several window managers will be problematic without output configuration; this is particularly relevant for multi-monitor setups. Otherwise, windows may render not a proper scale, location, or even cause a crash of the session altogether. To prevent this, `river-next` module also includes the option to install `kanshi` and write a configuration for it. This will then be passed to River's init script, which will be run before launching a window manager.
+* `kanshi.enable`: if true, install and enable the daemon. Otherwise, the init script will not include kanshi.
+* `kanshi.config`: write a config file, which is passed via the '-c' flag. If left as `null`, kanshi will look for configs at default paths, such as `$HOME/.config/kanshi/config`. An example configuration that can be passed is shown below.
+```nix
+  ''
+    profile "home" { 
+      output "eDP-1" mode 1920x1080 position 0,0
+      output "HDMI-A-1" mode 2560x1440 position 1920,0
+    }
+  '';
+```
