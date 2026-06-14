@@ -18,6 +18,18 @@ This page lists all the options that can be set in `programs.river-next` module:
   ...
 '';
 ```
+* `jrwmConfig`: JrWM specifies three .c files that are applied build-time and define the WM's properties. Users can pass those as follows:
+  * `bindings`: Custom bindings.c for JrWM, takes a path to a file. (default = **null**)
+  * `layout`: Custom layout.c for JrWM, takes a path to a file. (default = **null**)
+  * `configFile`: Custom jrwm.c for JrWM, takes a path to a file. (default = **null**)
+An example configuration:
+```nix
+jrwmConfig = {
+  bindings = ./mybindings.c;
+  layout = ./mylayout.c;
+  configFile = ./myjrwm.c;
+};
+```
 
 ### Output Configuration
 Several window managers will be problematic without output configuration; this is particularly relevant for multi-monitor setups. Otherwise, windows may render not a proper scale, location, or even cause a crash of the session altogether. To prevent this, `river-next` module also includes the option to install `kanshi` and write a configuration for it. This will then be passed to River's init script, which will be run before launching a window manager.
