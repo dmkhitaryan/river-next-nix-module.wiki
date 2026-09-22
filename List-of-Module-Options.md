@@ -1,7 +1,7 @@
 This page lists all the options that can be set in `programs.river-next` module:
 ### General
 * `enable`: speaks for itself, enable/disable the module.
-* `package`: which `river-next` package to use. By default will use the one from this repository, but it can replaced with own, or even nulled. The latter could be useful for configuring the compositor via Home-manager. I don't use HM, but it might be useful for others.
+* `package`: which `river-next` package to use. By default will use the one from this repository.
   * Note: by default, this module assumes that River package supports enabling/disabling Xwayland and manpages. Otherwise, relevant module options will have no effect!
 * `xwayland.enable`: enable/disable xwayland support in `river-next`. This both builds River with support for it, as well as enables Xwayland itself.
 * `manpages.enable`: builds River with(out) its man page.
@@ -30,6 +30,7 @@ jrwmConfig = {
   configFile = ./myjrwm.c;
 };
 ```
+* `windowManagerOverrides`: attribute-set-package overrides for individual River window managers. For example, to override `rhine`, user can do `windowManagerOverrides.rhine = myRhine`.
 
 ### Output Configuration
 Several window managers will be problematic without output configuration; this is particularly relevant for multi-monitor setups. Otherwise, windows may render not a proper scale, location, or even cause a crash of the session altogether. To prevent this, `river-next` module also includes the option to install `kanshi` and write a configuration for it. This will then be passed to River's init script, which will be run before launching a window manager.
