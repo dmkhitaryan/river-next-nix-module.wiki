@@ -32,6 +32,20 @@ jrwmConfig = {
 ```
 * `windowManagerOverrides`: attribute-set-package overrides for individual River window managers. For example, to override `rhine`, user can do `windowManagerOverrides.rhine = myRhine`.
 
+**Note**: if you wish to override a package provided by this repository, you will have to access those through `default.nix`. Example follow outlines how to do this using a pinning tool such as `npins`:
+```nix
+let
+  riverNext = import sources.river-next;
+  weave = pkgs.callPackage riverNext.packages.weave {};
+in
+{
+  programs.river-next.windowManagerOverrides.weave =
+    weave.override {
+      # Whatever you need.
+    };
+}
+```
+
 ### Output Configuration
 Several window managers will be problematic without output configuration; this is particularly relevant for multi-monitor setups. Otherwise, windows may render not a proper scale, location, or even cause a crash of the session altogether. To prevent this, `river-next` module also includes the option to install `kanshi` and write a configuration for it. This will then be passed to River's init script, which will be run before launching a window manager.
 * `kanshi.enable`: if true, install and enable the daemon. Otherwise, the init script will not include kanshi.
